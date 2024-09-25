@@ -1,22 +1,3 @@
-def film_toevoegen():
-    bestand_toevoegen = open("film_data.txt", "a")
-    naam = input("Naam film/serie: ")
-    type = input("Film of Serie: ").capitalize()
-    genre = input("Genre: ").capitalize()
-    rating = float(input("Rating: "))
-    beschrijving = input("Beschrijving: ")
-
-    bestand_toevoegen.write(f"\n{naam};;{type};;{genre};;{rating};;{beschrijving}")
-    bestand_toevoegen.close()
-
-def film_verwijderen():
-    bestand_toevoegen = open("film_data.txt", "w")
-    naam = input("Geef de naam van de film/serie die je wilt verwijderen: ")
-
-    bestand_toevoegen.write(f"\n{naam}")
-    bestand_toevoegen.close()
-
-
 def tekst_naar_lijst_met_dicts():
     bestand = open("film_data.txt")
 
@@ -34,9 +15,29 @@ def tekst_naar_lijst_met_dicts():
             "beschrijving": lijst_met_data[4],
         }
         IMDB_lijst.append(IMDB_dictionary)
-        print(IMDB_dictionary)
-        print("------")
     bestand.close()
+    return IMDB_lijst
+
+def film_toevoegen():
+    bestand_toevoegen = open("film_data.txt", "a")
+    naam = input("Naam film/serie: ")
+    type = input("Film of Serie: ").capitalize()
+    genre = input("Genre: ").capitalize()
+    rating = float(input("Rating: "))
+    beschrijving = input("Beschrijving: ")
+
+    bestand_toevoegen.write(f"\n{naam};;{type};;{genre};;{rating};;{beschrijving}")
+    bestand_toevoegen.close()
+
+def film_verwijderen(IMDB_lijst):
+    bestand_verwijderen = open("film_data.txt", "w")
+    naam_verwijder = input("Geef de naam van de film/serie die je wilt verwijderen: ")
+    IMDB_lijst = [naam for naam in IMDB_lijst if naam["naam"] != naam_verwijder]
+    for dictionary in IMDB_lijst:
+        for key, value in dictionary.items():
+            bestand_verwijderen.write(f"{value};;")
+        bestand_verwijderen.write("\n")
+    bestand_verwijderen.close()
 
 def main():
     keuze = input("Ben je gebruiker of admin? ")
@@ -45,8 +46,8 @@ def main():
         keuze_admin = input("Wat wil je doen? Kies uit: Toevoegen, verwijderen. ")
         if keuze_admin.lower() == "toevoegen":
             print(film_toevoegen())
-
-        # elif keuze_admin.lower() == "verwijderen":
+        elif keuze_admin.lower() == "verwijderen":
+            print(film_verwijderen(IMDB_lijst=tekst_naar_lijst_met_dicts()))
 
 
 
