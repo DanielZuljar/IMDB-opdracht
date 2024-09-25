@@ -9,6 +9,12 @@ def film_toevoegen():
     bestand_toevoegen.write(f"\n{naam};;{type};;{genre};;{rating};;{beschrijving}")
     bestand_toevoegen.close()
 
+def film_verwijderen():
+    bestand_toevoegen = open("film_data.txt", "w")
+    naam = input("Geef de naam van de film/serie die je wilt verwijderen: ")
+
+    bestand_toevoegen.write(f"\n{naam}")
+    bestand_toevoegen.close()
 
 
 def tekst_naar_lijst_met_dicts():
@@ -41,6 +47,7 @@ def main():
             print(film_toevoegen())
 
         # elif keuze_admin.lower() == "verwijderen":
+
 
 
     elif keuze.lower() == "gebruiker":
