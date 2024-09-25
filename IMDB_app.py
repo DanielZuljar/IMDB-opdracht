@@ -12,6 +12,26 @@ def film_toevoegen():
 def keuze_menu():
     print("Ben je gebruiker of admin? ")
 
+def tekst_naar_lijst_met_dicts():
+    bestand = open("film_data.txt")
+
+    film_bestand_data = bestand.readlines()
+    IMDB_lijst = []
+
+    for regel in film_bestand_data:
+        gestripte_regel = regel.strip()
+        lijst_met_data = gestripte_regel.split(";;")
+        IMDB_dictionary = {
+            "naam": lijst_met_data[0],
+            "type": lijst_met_data[1],
+            "genre": lijst_met_data[2],
+            "rating": float(lijst_met_data[3]),
+            "beschrijving": lijst_met_data[4],
+        }
+        IMDB_lijst.append(IMDB_dictionary)
+        print(IMDB_dictionary)
+        print("------")
+    bestand.close()
 
 def main():
     print(keuze_menu())
@@ -29,32 +49,7 @@ def main():
         keuze_gebruiker = input("Wat wil je doen? Kies uit: Opzoeken, rating, beschrijving. ")
         # if keuze_gebruiker.lower() == "opzoeken":
 
-
-
-
-
-
-
-    bestand = open("film_data.txt")
-
-    film_bestand_data = bestand.readlines()
-    IMDB_lijst = []
-
-    for regel in film_bestand_data:
-        gestripte_regel = regel.strip()
-        lijst_met_data = gestripte_regel.split(";;")
-        IMDB_dictionary = {
-            "naam" : lijst_met_data[0],
-            "type" : lijst_met_data[1],
-            "genre" : lijst_met_data[2],
-            "rating" : float(lijst_met_data[3]),
-            "beschrijving" : lijst_met_data[4],
-        }
-        IMDB_lijst.append(IMDB_dictionary)
-        print(IMDB_dictionary)
-        print("------")
-    bestand.close()
-
+    tekst_naar_lijst_met_dicts()
 
 
 if __name__ == '__main__':
