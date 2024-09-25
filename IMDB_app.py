@@ -9,8 +9,7 @@ def film_toevoegen():
     bestand_toevoegen.write(f"\n{naam};;{type};;{genre};;{rating};;{beschrijving}")
     bestand_toevoegen.close()
 
-def keuze_menu():
-    print("Ben je gebruiker of admin? ")
+
 
 def tekst_naar_lijst_met_dicts():
     bestand = open("film_data.txt")
@@ -34,15 +33,14 @@ def tekst_naar_lijst_met_dicts():
     bestand.close()
 
 def main():
-    print(keuze_menu())
-    keuze = input("Voer je keuze in: ")
+    keuze = input("Ben je gebruiker of admin? ")
 
     if keuze.lower() == "admin":
         keuze_admin = input("Wat wil je doen? Kies uit: Toevoegen, verwijderen. ")
         if keuze_admin.lower() == "toevoegen":
             print(film_toevoegen())
 
-        #elif keuze_admin.lower() == "verwijderen":
+        # elif keuze_admin.lower() == "verwijderen":
 
 
     elif keuze.lower() == "gebruiker":
