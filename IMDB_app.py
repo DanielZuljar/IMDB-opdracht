@@ -17,13 +17,23 @@ def main():
     print(keuze_menu())
     keuze = input("Voer je keuze in: ")
 
-    if keuze.lower() == "gebruiker":
+    if keuze.lower() == "admin":
+        keuze_admin = input("Wat wil je doen? Kies uit: Toevoegen, verwijderen. ")
+        if keuze_admin.lower() == "toevoegen":
+            print(film_toevoegen())
+
+        #elif keuze_admin.lower() == "verwijderen":
+
+
+    elif keuze.lower() == "gebruiker":
         keuze_gebruiker = input("Wat wil je doen? Kies uit: Opzoeken, rating, beschrijving. ")
+        # if keuze_gebruiker.lower() == "opzoeken":
 
 
 
 
-    print(film_toevoegen())
+
+
 
     bestand = open("film_data.txt")
 
@@ -34,11 +44,11 @@ def main():
         gestripte_regel = regel.strip()
         lijst_met_data = gestripte_regel.split(";;")
         IMDB_dictionary = {
-            "naam": lijst_met_data[0],
-            "type": lijst_met_data[1],
-            "genre": lijst_met_data[2],
-            "rating": float(lijst_met_data[3]),
-            "beschrijving": lijst_met_data[4],
+            "naam" : lijst_met_data[0],
+            "type" : lijst_met_data[1],
+            "genre" : lijst_met_data[2],
+            "rating" : float(lijst_met_data[3]),
+            "beschrijving" : lijst_met_data[4],
         }
         IMDB_lijst.append(IMDB_dictionary)
         print(IMDB_dictionary)
