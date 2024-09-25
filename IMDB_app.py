@@ -41,19 +41,26 @@ def film_verwijderen(IMDB_lijst):
 
 def main():
     keuze = input("Ben je gebruiker of admin? ")
+    app_draait = True
 
-    if keuze.lower() == "admin":
-        keuze_admin = input("Wat wil je doen? Kies uit: Toevoegen, verwijderen. ")
-        if keuze_admin.lower() == "toevoegen":
-            print(film_toevoegen())
-        elif keuze_admin.lower() == "verwijderen":
-            print(film_verwijderen(IMDB_lijst=tekst_naar_lijst_met_dicts()))
+    while app_draait:
+
+        if keuze.lower() == "admin":
+            keuze_admin = input("Wat wil je doen? Kies uit: Toevoegen, verwijderen of stop: ")
+            if keuze_admin.lower() == "toevoegen":
+                print(film_toevoegen())
+            elif keuze_admin.lower() == "verwijderen":
+                print(film_verwijderen(IMDB_lijst=tekst_naar_lijst_met_dicts()))
+            elif keuze_admin.lower() == "stop":
+                print("de IMDB app is afgesloten")
+                app_draait = False
+            else:
+                print("Kies een geldige optie")
 
 
-
-    elif keuze.lower() == "gebruiker":
-        keuze_gebruiker = input("Wat wil je doen? Kies uit: Opzoeken, rating, beschrijving. ")
-        # if keuze_gebruiker.lower() == "opzoeken":
+        elif keuze.lower() == "gebruiker":
+            keuze_gebruiker = input("Wat wil je doen? Kies uit: Opzoeken, rating, beschrijving. ")
+        #   if keuze_gebruiker.lower() == "opzoeken":
 
     tekst_naar_lijst_met_dicts()
 
