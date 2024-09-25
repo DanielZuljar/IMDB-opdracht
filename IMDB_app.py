@@ -52,6 +52,5 @@ def main():
     tekst_naar_lijst_met_dicts()
 
 
-
 if __name__ == '__main__':
     main()
