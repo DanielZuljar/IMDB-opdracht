@@ -27,7 +27,7 @@ def main():
 
     elif keuze.lower() == "gebruiker":
         keuze_gebruiker = input("Wat wil je doen? Kies uit: Opzoeken, rating, beschrijving. ")
-        #if keuze_gebruiker.lower() == "opzoeken":
+        # if keuze_gebruiker.lower() == "opzoeken":
 
 
 
