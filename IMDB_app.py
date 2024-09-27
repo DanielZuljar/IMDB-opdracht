@@ -75,6 +75,7 @@ def beschrijving_opvragen(imdb_lijst):
     for dictionary in imdb_lijst:
         if dictionary["naam"] == naam:
             print(f"\nBeschrijving: {dictionary['beschrijving']}")
+    zoeken.close()
 
 def main():
     print("\nWelkom bij de IMDb python app!"
