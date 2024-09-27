@@ -47,13 +47,11 @@ def film_opzoeken(imdb_lijst):
     zoeken = open("film_data.txt", "r")
     naam = input("Geef de naam van de show die je wilt opzoeken: ")
     keys_tonen = ["naam", "type", "genre", "rating"]
-    for key in keys_tonen:
-        if key in imdb_lijst:
-            print(f"{key}: {imdb_lijst[key]}")
-    # for dictionary in imdb_lijst:
-    #     if dictionary["naam"] == naam:
-    #         for key, value in dictionary.items():
-    #             print(f"\n{key}: {value}")
+    for dictionary in imdb_lijst:
+        if dictionary["naam"] == naam:
+            for key in keys_tonen:
+                if key in dictionary:
+                    print(f"{key}: {dictionary[key]}")
     zoeken.close()
 
 def rating_toevoegen(imdb_lijst):
