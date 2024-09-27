@@ -63,6 +63,8 @@ def main():
                     app_draait = False
                 else:
                     print("Kies een geldige optie")
+            else:
+                print("onjuist wachtwoord")
 
         elif keuze.lower() == "gebruiker":
             keuze_gebruiker = input("Wat wil je doen? Kies uit: Opzoeken, rating, beschrijving. ")
