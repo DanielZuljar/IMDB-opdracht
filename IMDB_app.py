@@ -50,17 +50,19 @@ def main():
     while app_draait:
 
         if keuze.lower() == "admin":
-            keuze_admin = input("Wat wil je doen? Kies uit: Toevoegen, verwijderen of stop: ")
-            if keuze_admin.lower() == "toevoegen":
-                print(film_toevoegen())
-            elif keuze_admin.lower() == "verwijderen":
-                print(film_verwijderen(IMDB_lijst=tekst_naar_lijst_met_dicts()))
-            elif keuze_admin.lower() == "stop":
-                print("de IMDB app is afgesloten")
-                app_draait = False
-            else:
-                print("Kies een geldige optie")
-
+            wachtwoord = ("wachtwoord")
+            wachtwoord_invoer = input("voer wachtwoord in:  ")
+            if wachtwoord_invoer == wachtwoord:
+                keuze_admin = input("Wat wil je doen? Kies uit: Toevoegen, verwijderen of stop: ")
+                if keuze_admin.lower() == "toevoegen":
+                    print(film_toevoegen())
+                elif keuze_admin.lower() == "verwijderen":
+                    print(film_verwijderen(IMDB_lijst=tekst_naar_lijst_met_dicts()))
+                elif keuze_admin.lower() == "stop":
+                    print("de IMDB app is afgesloten")
+                    app_draait = False
+                else:
+                    print("Kies een geldige optie")
 
         elif keuze.lower() == "gebruiker":
             keuze_gebruiker = input("Wat wil je doen? Kies uit: Opzoeken, rating, beschrijving. ")
