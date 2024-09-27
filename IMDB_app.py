@@ -32,11 +32,15 @@ def film_toevoegen():
 def film_verwijderen(IMDB_lijst):
     bestand_verwijderen = open("film_data.txt", "w")
     naam_verwijder = input("Geef de naam van de film/serie die je wilt verwijderen: ")
-    IMDB_lijst = [naam for naam in IMDB_lijst if naam["naam"] != naam_verwijder]
     for dictionary in IMDB_lijst:
+        if dictionary["naam"] == naam_verwijder:
+            IMDB_lijst.remove(dictionary)
+            break
+    for index, dictionary in enumerate(IMDB_lijst):
         for key, value in dictionary.items():
             bestand_verwijderen.write(f"{value};;")
-        bestand_verwijderen.write("\n")
+        if index <len(IMDB_lijst)-1:
+            bestand_verwijderen.write("\n")
     bestand_verwijderen.close()
 
 def main():
