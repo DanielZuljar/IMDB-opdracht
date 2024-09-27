@@ -39,7 +39,7 @@ def film_verwijderen(IMDB_lijst):
     for index, dictionary in enumerate(IMDB_lijst):
         for key, value in dictionary.items():
             bestand_verwijderen.write(f"{value};;")
-        if index <len(IMDB_lijst)-1:
+        if index < len(IMDB_lijst)-1:
             bestand_verwijderen.write("\n")
     bestand_verwijderen.close()
 
@@ -59,14 +59,26 @@ def main():
                 elif keuze_admin.lower() == "verwijderen":
                     print(film_verwijderen(IMDB_lijst=tekst_naar_lijst_met_dicts()))
                 elif keuze_admin.lower() == "stop":
-                    print("de IMDB app is afgesloten")
+                    print("De IMDB app wordt afgesloten")
                     app_draait = False
                 else:
                     print("Kies een geldige optie")
 
         elif keuze.lower() == "gebruiker":
             keuze_gebruiker = input("Wat wil je doen? Kies uit: Opzoeken, rating, beschrijving. ")
-        #   if keuze_gebruiker.lower() == "opzoeken":
+
+            # if keuze_gebruiker.lower() == "opzoeken":
+            #     input("Geef de naam van de show die je wilt opzoeken: ")
+            #
+            # elif keuze_gebruiker.lower() == "rating":
+            #     input("Geef de naam van de show en jouw rating (1-10): ")
+            #
+            # elif keuze_gebruiker.lower() == "beschrijving":
+            #     input("Geef de naam van de show en jouw beschrijving: ")
+            #
+            # else:
+            #     print("Kies een geldige optie.")
+
 
     tekst_naar_lijst_met_dicts()
 
