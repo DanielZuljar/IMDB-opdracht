@@ -46,11 +46,19 @@ def film_verwijderen(imdb_lijst):
 def film_opzoeken(imdb_lijst):
     zoeken = open("film_data.txt", "r")
     naam = input("Geef de naam van de show die je wilt opzoeken: ")
-    for dictionary in imdb_lijst:
-        if dictionary["naam"] == naam:
-            for key, value in dictionary.items():
-                print(f"\n{key}: {value}")
+    keys_tonen = ["naam", "type", "genre", "rating"]
+    for key in keys_tonen:
+        if key in imdb_lijst:
+            print(f"{key}: {imdb_lijst[key]}")
+    # for dictionary in imdb_lijst:
+    #     if dictionary["naam"] == naam:
+    #         for key, value in dictionary.items():
+    #             print(f"\n{key}: {value}")
     zoeken.close()
+
+def rating_toevoegen(imdb_lijst):
+    pass
+
 
 def beschrijving_opvragen(imdb_lijst):
     zoeken = open("film_data.txt", "r")
@@ -97,9 +105,10 @@ def main():
                 beschrijving_opvragen(imdb_lijst=tekst_naar_lijst_met_dicts())
             elif keuze_gebruiker.lower() == "stop":
                 app_draait = False
-            #
             else:
                 print("Kies een geldige optie.")
+        else:
+            print("Ongeldige keuze")
 
 
 
