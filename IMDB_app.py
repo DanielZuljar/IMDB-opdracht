@@ -67,9 +67,9 @@ def main():
             if wachtwoord_invoer == wachtwoord:
                 keuze_admin = input("Wat wil je doen? Kies uit: Toevoegen, verwijderen of stop: ")
                 if keuze_admin.lower() == "toevoegen":
-                    print(film_toevoegen())
+                    film_toevoegen()
                 elif keuze_admin.lower() == "verwijderen":
-                    print(film_verwijderen(IMDB_lijst=tekst_naar_lijst_met_dicts()))
+                    film_verwijderen(IMDB_lijst=tekst_naar_lijst_met_dicts())
                 elif keuze_admin.lower() == "stop":
                     print("De IMDB app wordt afgesloten")
                     app_draait = False
@@ -82,7 +82,7 @@ def main():
             keuze_gebruiker = input("Wat wil je doen? Kies uit: Opzoeken, rating, beschrijving, stop. ")
 
             if keuze_gebruiker.lower() == "opzoeken":
-                print(film_opzoeken(IMDB_lijst=tekst_naar_lijst_met_dicts()))
+                film_opzoeken(IMDB_lijst=tekst_naar_lijst_met_dicts())
 
             # elif keuze_gebruiker.lower() == "rating":
             #     input("Geef de naam van de show en jouw rating (1-10): ")
