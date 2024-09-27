@@ -12,7 +12,7 @@ def tekst_naar_lijst_met_dicts():
             "type": lijst_met_data[1],
             "genre": lijst_met_data[2],
             "rating": float(lijst_met_data[3]),
-            "aantal_ratings": float(lijst_met_data[4]),
+            "aantal_ratings": int(lijst_met_data[4]),
             "beschrijving": lijst_met_data[5],
         }
         imdb_lijst.append(imdb_dictionary)
@@ -66,8 +66,28 @@ def filter_op_genre(imdb_lijst):
     zoeken.close()
 
 def rating_toevoegen(imdb_lijst):
-    pass
+    rating = open("film_data.txt", "w")
+    naam_film = input("Voor welke film wilt u een rating toevoegen: ")
 
+    for dictionary in imdb_lijst:
+        if dictionary["naam"] == naam_film:
+            nieuwe_rating = float(input("geef uw nieuwe rating:"))
+            totale_rating = dictionary["rating"] * dictionary["aantal_ratings"]
+            nieuwe_totale_rating = totale_rating + nieuwe_rating
+            nieuw_aantal_ratings = dictionary['aantal_ratings'] + 1
+
+            dictionary["rating"] = nieuwe_totale_rating/nieuw_aantal_ratings
+            dictionary["aantal_ratings"] = nieuw_aantal_ratings
+            print(f"De nieuwe rating voor {naam_film} is: {dictionary['rating']}")
+            break
+    else:
+        print(f"{naam_film} niet gevonden")
+    for index, dictionary in enumerate(imdb_lijst):
+        for key, value in dictionary.items():
+            rating.write(f"{value};;")
+        if index < len(imdb_lijst)-1:
+            rating.write("\n")
+    rating.close()
 
 def beschrijving_opvragen(imdb_lijst):
     zoeken = open("film_data.txt", "r")
@@ -107,10 +127,8 @@ def main():
 
             if keuze_gebruiker.lower() == "opzoeken":
                 film_opzoeken(imdb_lijst=tekst_naar_lijst_met_dicts())
-
-            # elif keuze_gebruiker.lower() == "rating":
-            #     input("Geef de naam van de show en jouw rating (1-10): ")
-            #
+            elif keuze_gebruiker.lower() == "rating":
+                rating_toevoegen(imdb_lijst=tekst_naar_lijst_met_dicts())
             elif keuze_gebruiker.lower() == "beschrijving":
                 beschrijving_opvragen(imdb_lijst=tekst_naar_lijst_met_dicts())
 

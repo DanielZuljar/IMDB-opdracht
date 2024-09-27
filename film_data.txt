@@ -8,8 +8,8 @@ Planet Earth II;;Serie;;Documentaire;;9.5;;1;;David Attenborough is terug met ee
 Planet Earth;;Serie;;Documentaire;;9.4;;1;;Een documentaireserie over de wilde dieren die op aarde te vinden zijn. Elke aflevering beslaat een andere habitat: woestijnen, bergen, diepe oceanen, ondiepe zeeën, bossen, grotten, poolgebieden, zoet water, vlaktes en jungles. Verteld door David Attenborough.;;
 Band of Brothers;;Serie;;Oorlog;;9.4;;1;;Het verhaal van Easy Company van de 101st Airborne Division van het Amerikaanse leger en hun missie in Europa tijdens de Tweede Wereldoorlog, van Operatie Overlord tot V-J Day.;;
 Chernobyl;;Serie;;Geschiedenis;;9.3;;1;;In april 1986 wordt de stad Tsjernobyl in de Sovjet-Unie getroffen door een van de ergste nucleaire rampen in de geschiedenis van de mensheid. Als gevolg daarvan zetten veel helden hun leven op het spel in de daaropvolgende dagen, weken en maanden.;;
-Pulp Fiction;;Film;;Crime;;8.9;;1;;De levens van twee huurmoordenaars, een bokser, een gangster en zijn vrouw, en een paar restaurantbandieten zijn met elkaar verweven in vier verhalen over geweld en verlossing.;;
+Pulp fiction;;Film;;Crime;;8.9;;1;;De levens van twee huurmoordenaars, een bokser, een gangster en zijn vrouw, en een paar restaurantbandieten zijn met elkaar verweven in vier verhalen over geweld en verlossing.;;
 Forrest Gump;;Film;;Drama;;8.8;;1;;De geschiedenis van de Verenigde Staten van de jaren vijftig tot de jaren zeventig ontvouwt zich vanuit het perspectief van een man uit Alabama met een IQ van 75, die ernaar verlangt herenigd te worden met zijn jeugdliefde.;;
 Better Call Saul;;Serie;;Crime;;9.0;;1;;Een crimineel advocaat wordt vrienden met een drugsdealer en hij is super grappig en slim;;
-test;;Film;;Drama;;1.0;;1;;Dit is een testinvoer
-test2;;Serie;;Horror;;2.0;;1;;nog een test
+test;;Film;;Drama;;2.0;;2;;Dit is een testinvoer;;
+test2;;Serie;;Horror;;2.0;;1;;nog een test;;
