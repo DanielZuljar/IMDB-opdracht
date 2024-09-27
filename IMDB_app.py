@@ -12,7 +12,8 @@ def tekst_naar_lijst_met_dicts():
             "type": lijst_met_data[1],
             "genre": lijst_met_data[2],
             "rating": float(lijst_met_data[3]),
-            "beschrijving": lijst_met_data[4],
+            "aantal_ratings": float(lijst_met_data[4]),
+            "beschrijving": lijst_met_data[5],
         }
         imdb_lijst.append(imdb_dictionary)
     bestand.close()
@@ -25,8 +26,9 @@ def film_toevoegen():
     genre = input("Genre: ").capitalize()
     rating = float(input("Rating: "))
     beschrijving = input("Beschrijving: ")
+    aantal_ratings = 1
 
-    bestand_toevoegen.write(f"\n{naam};;{type};;{genre};;{rating};;{beschrijving}")
+    bestand_toevoegen.write(f"\n{naam};;{type};;{genre};;{rating};;{aantal_ratings};;{beschrijving}")
     bestand_toevoegen.close()
 
 def film_verwijderen(imdb_lijst):
