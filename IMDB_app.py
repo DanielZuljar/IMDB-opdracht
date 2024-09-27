@@ -110,15 +110,32 @@ def main():
             wachtwoord_invoer = input("Voer wachtwoord in:  ")
             if wachtwoord_invoer == wachtwoord:
                 keuze_admin = input("Wat wil je doen? Kies uit: Toevoegen, verwijderen, opzoeken, rating, beschrijving of stop: ")
+
                 if keuze_admin.lower() == "toevoegen":
                     film_toevoegen()
+
                 elif keuze_admin.lower() == "verwijderen":
                     film_verwijderen(imdb_lijst=tekst_naar_lijst_met_dicts())
+
+                elif keuze_admin.lower() == "opzoeken":
+                    film_opzoeken(imdb_lijst=tekst_naar_lijst_met_dicts())
+
+                elif keuze_admin.lower() == "rating":
+                    rating_toevoegen(imdb_lijst=tekst_naar_lijst_met_dicts())
+
+                elif keuze_admin.lower() == "beschrijving":
+                    beschrijving_opvragen(imdb_lijst=tekst_naar_lijst_met_dicts())
+
+                elif keuze_admin.lower() == "filter":
+                    filter_op_genre(imdb_lijst=tekst_naar_lijst_met_dicts())
+
                 elif keuze_admin.lower() == "stop":
                     print("De IMDB app wordt afgesloten")
+
                     app_draait = False
                 else:
                     print("Kies een geldige optie")
+
             else:
                 print("Onjuist wachtwoord.")
 
@@ -127,8 +144,10 @@ def main():
 
             if keuze_gebruiker.lower() == "opzoeken":
                 film_opzoeken(imdb_lijst=tekst_naar_lijst_met_dicts())
+
             elif keuze_gebruiker.lower() == "rating":
                 rating_toevoegen(imdb_lijst=tekst_naar_lijst_met_dicts())
+
             elif keuze_gebruiker.lower() == "beschrijving":
                 beschrijving_opvragen(imdb_lijst=tekst_naar_lijst_met_dicts())
 
@@ -136,7 +155,9 @@ def main():
                 filter_op_genre(imdb_lijst=tekst_naar_lijst_met_dicts())
 
             elif keuze_gebruiker.lower() == "stop":
+                print("De IMDB app wordt afgesloten.")
                 app_draait = False
+
             else:
                 print("Kies een geldige optie.")
         else:
