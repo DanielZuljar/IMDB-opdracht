@@ -56,6 +56,15 @@ def film_opzoeken(imdb_lijst):
                     print(f"{key}: {dictionary[key]}")
     zoeken.close()
 
+def filter_op_genre(imdb_lijst):
+    zoeken = open("film_data.txt", "r")
+    genre = input("Geef de naam van de genre die je wilt opzoeken: ")
+    for dictionary in imdb_lijst:
+        if dictionary["genre"] == genre:
+            if "naam" in dictionary:
+                print(f"{dictionary['naam']}")
+    zoeken.close()
+
 def rating_toevoegen(imdb_lijst):
     pass
 
@@ -93,7 +102,7 @@ def main():
                 print("Onjuist wachtwoord.")
 
         elif keuze.lower() == "gebruiker":
-            keuze_gebruiker = input("\nWat wil je doen? Kies uit: Opzoeken, rating, beschrijving of stop. ")
+            keuze_gebruiker = input("\nWat wil je doen? Kies uit: Opzoeken, rating, beschrijving, filter of stop. ")
 
             if keuze_gebruiker.lower() == "opzoeken":
                 film_opzoeken(imdb_lijst=tekst_naar_lijst_met_dicts())
@@ -103,12 +112,16 @@ def main():
             #
             elif keuze_gebruiker.lower() == "beschrijving":
                 beschrijving_opvragen(imdb_lijst=tekst_naar_lijst_met_dicts())
+
+            elif keuze_gebruiker.lower() == "filter":
+                filter_op_genre(imdb_lijst=tekst_naar_lijst_met_dicts())
+
             elif keuze_gebruiker.lower() == "stop":
                 app_draait = False
             else:
                 print("Kies een geldige optie.")
         else:
-            print("Ongeldige keuze")
+            print("Ongeldige keuze, probeer opnieuw.")
 
 
 
