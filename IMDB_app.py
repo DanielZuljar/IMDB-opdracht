@@ -44,14 +44,16 @@ def film_verwijderen(IMDB_lijst):
     bestand_verwijderen.close()
 
 def main():
+    print("Welkom bij de IMDb python app!\n"
+          "----------------------")
     keuze = input("Ben je gebruiker of admin? ")
     app_draait = True
 
     while app_draait:
 
         if keuze.lower() == "admin":
-            wachtwoord = ("wachtwoord")
-            wachtwoord_invoer = input("voer wachtwoord in:  ")
+            wachtwoord = "wachtwoord"
+            wachtwoord_invoer = input("Voer wachtwoord in:  ")
             if wachtwoord_invoer == wachtwoord:
                 keuze_admin = input("Wat wil je doen? Kies uit: Toevoegen, verwijderen of stop: ")
                 if keuze_admin.lower() == "toevoegen":
@@ -64,7 +66,7 @@ def main():
                 else:
                     print("Kies een geldige optie")
             else:
-                print("onjuist wachtwoord")
+                print("Onjuist wachtwoord.")
 
         elif keuze.lower() == "gebruiker":
             keuze_gebruiker = input("Wat wil je doen? Kies uit: Opzoeken, rating, beschrijving. ")
