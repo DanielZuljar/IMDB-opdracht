@@ -104,7 +104,7 @@ def main():
     app_draait = True
 
     while app_draait:
-
+        imdb_lijst = tekst_naar_lijst_met_dicts()
         if keuze.lower() == "admin":
             wachtwoord = "wachtwoord"
             wachtwoord_invoer = input("Voer wachtwoord in:  ")
@@ -115,26 +115,26 @@ def main():
                     film_toevoegen()
 
                 elif keuze_admin.lower() == "verwijderen":
-                    film_verwijderen(imdb_lijst=tekst_naar_lijst_met_dicts())
+                    film_verwijderen(imdb_lijst)
 
                 elif keuze_admin.lower() == "opzoeken":
-                    film_opzoeken(imdb_lijst=tekst_naar_lijst_met_dicts())
+                    film_opzoeken(imdb_lijst)
 
                 elif keuze_admin.lower() == "rating":
-                    rating_toevoegen(imdb_lijst=tekst_naar_lijst_met_dicts())
+                    rating_toevoegen(imdb_lijst)
 
                 elif keuze_admin.lower() == "beschrijving":
-                    beschrijving_opvragen(imdb_lijst=tekst_naar_lijst_met_dicts())
+                    beschrijving_opvragen(imdb_lijst)
 
                 elif keuze_admin.lower() == "filter":
-                    filter_op_genre(imdb_lijst=tekst_naar_lijst_met_dicts())
+                    filter_op_genre(imdb_lijst)
 
                 elif keuze_admin.lower() == "stop":
                     print("De IMDB app wordt afgesloten")
 
                     app_draait = False
                 else:
-                    print("Kies een geldige optie")
+                    print("Kies een geldige optie.")
 
             else:
                 print("Onjuist wachtwoord.")
@@ -143,16 +143,16 @@ def main():
             keuze_gebruiker = input("\nWat wil je doen? Kies uit: Opzoeken, rating, beschrijving, filter of stop. ")
 
             if keuze_gebruiker.lower() == "opzoeken":
-                film_opzoeken(imdb_lijst=tekst_naar_lijst_met_dicts())
+                film_opzoeken(imdb_lijst)
 
             elif keuze_gebruiker.lower() == "rating":
-                rating_toevoegen(imdb_lijst=tekst_naar_lijst_met_dicts())
+                rating_toevoegen(imdb_lijst)
 
             elif keuze_gebruiker.lower() == "beschrijving":
-                beschrijving_opvragen(imdb_lijst=tekst_naar_lijst_met_dicts())
+                beschrijving_opvragen(imdb_lijst)
 
             elif keuze_gebruiker.lower() == "filter":
-                filter_op_genre(imdb_lijst=tekst_naar_lijst_met_dicts())
+                filter_op_genre(imdb_lijst)
 
             elif keuze_gebruiker.lower() == "stop":
                 print("De IMDB app wordt afgesloten.")
