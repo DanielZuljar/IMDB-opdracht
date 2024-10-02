@@ -161,12 +161,8 @@ def main():
             else:
                 print("Kies een geldige optie.")
         else:
-            print("Ongeldige keuze, probeer opnieuw.")
-
-
-
-    tekst_naar_lijst_met_dicts()
-
+            print("Ongeldige keuze.")
+            app_draait = False
 
 if __name__ == '__main__':
     main()
